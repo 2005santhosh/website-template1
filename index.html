@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheris — Digital Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        surface: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#171717',
+                            950: '#0a0a0a',
+                        },
+                        accent: {
+                            50: '#f0f4ff',
+                            100: '#dbe4ff',
+                            200: '#bac8ff',
+                            300: '#91a7ff',
+                            400: '#748ffc',
+                            500: '#5c7cfa',
+                            600: '#4c6ef5',
+                            700: '#4263eb',
+                            800: '#3b5bdb',
+                            900: '#364fc7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .glass-dark {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #171717 0%, #525252 50%, #171717 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-accent {
+            background: linear-gradient(135deg, #4263eb 0%, #748ffc 50%, #4263eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(67, 97, 238, 0.08) 0%, transparent 70%),
+                        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(116, 143, 252, 0.05) 0%, transparent 70%),
+                        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(67, 97, 238, 0.04) 0%, transparent 70%);
+        }
+
+        .card-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-shine::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+        .card-shine:hover::before {
+            left: 100%;
+        }
+
+        .float-1 { animation: float1 6s ease-in-out infinite; }
+        .float-2 { animation: float2 8s ease-in-out infinite; }
+        .float-3 { animation: float3 7s ease-in-out infinite; }
+        .float-4 { animation: float4 9s ease-in-out infinite; }
+
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        @keyframes float2 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-1.5deg); }
+        }
+        @keyframes float3 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(1deg); }
+        }
+        @keyframes float4 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(-2deg); }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stagger-1 { transition-delay: 0.05s; }
+        .stagger-2 { transition-delay: 0.1s; }
+        .stagger-3 { transition-delay: 0.15s; }
+        .stagger-4 { transition-delay: 0.2s; }
+        .stagger-5 { transition-delay: 0.25s; }
+        .stagger-6 { transition-delay: 0.3s; }
+
+        .btn-primary {
+            background: #171717;
+            color: #fff;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -12px rgba(23, 23, 23, 0.3);
+        }
+        .btn-primary:hover::after { opacity: 1; }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: #171717;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 0, 0, 0.12);
+            background: #fff;
+        }
+
+        .nav-link {
+            position: relative;
+            color: #525252;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 50%; 
+            width: 0; height: 1.5px;
+            background: #171717;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(-50%);
+        }
+        .nav-link:hover { color: #171717; }
+        .nav-link:hover::after { width: 100%; }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0,0,0,0.02);
+        }
+
+        .portfolio-item {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .portfolio-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.12);
+        }
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .process-line {
+            background: linear-gradient(180deg, #e5e5e5 0%, #4263eb 50%, #e5e5e5 100%);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+        }
+        .faq-answer.open {
+            max-height: 300px;
+        }
+
+        .faq-icon {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .input-field {
+            transition: all 0.3s ease;
+            border: 1px solid #e5e5e5;
+        }
+        .input-field:focus {
+            border-color: #171717;
+            box-shadow: 0 0 0 4px rgba(23, 23, 23, 0.04);
+            outline: none;
+        }
+
+        .testimonial-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-label {
+            letter-spacing: 0.15em;
+        }
+
+        .divider-gradient {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e5e5e5 20%, #e5e5e5 80%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .dot-pattern {
+            background-image: radial-gradient(circle, #d4d4d4 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .toast {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero-float-elements { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-surface-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 bg-surface-900 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <span class="iconify text-white text-sm" data-icon="lucide:hexagon"></span>
+                    </div>
+                    <span class="text-lg font-semibold tracking-tight text-surface-900">Aetheris</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-10">
+                    <a href="#services" class="nav-link text-sm font-medium">Services</a>
+                    <a href="#about" class="nav-link text-sm font-medium">About</a>
+                    <a href="#portfolio" class="nav-link text-sm font-medium">Portfolio</a>
+                    <a href="#process" class="nav-link text-sm font-medium">Process</a>
+                    <a href="#testimonials" class="nav-link text-sm font-medium">Testimonials</a>
+                    <a href="#contact" class="btn-primary px-5 py-2.5 rounded-full text-sm font-medium">Get in Touch</a>
+                </div>
+
+                <button id="mobileMenuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-100 transition-colors">
+                    <span class="iconify text-xl text-surface-800" data-icon="lucide:menu"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 pointer-events-none opacity-0 transition-opacity duration-400">
+        <div class="absolute inset-0 bg-white/95 backdrop-blur-xl"></div>
+        <div class="relative h-full flex flex-col items-center justify-center gap-8">
+            <a href="#services" class="mobile-link text-2xl font-medium text-surface-800 hover:text-accent-700 transition-colors">Services</a>
+            <a href="#about" class="mobile-link text-2xl font-medium text-surface-800 hover:text-accent-700 transition-colors">About</a>
+            <a href="#portfolio" class="mobile-link text-2xl font-medium text-surface-800 hover:text-accent-700 transition-colors">Portfolio</a>
+            <a href="#process" class="mobile-link text-2xl font-medium text-surface-800 hover:text-accent-700 transition-colors">Process</a>
+            <a href="#testimonials" class="mobile-link text-2xl font-medium text-surface-800 hover:text-accent-700 transition-colors">Testimonials</a>
+            <a href="#contact" class="btn-primary px-8 py-3 rounded-full text-base font-medium mt-4">Get in Touch</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+        <!-- Subtle dot pattern -->
+        <div class="absolute inset-0 dot-pattern opacity-30"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20 w-full">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="fade-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-100 border border-surface-200 mb-8">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        <span class="text-xs font-medium text-surface-600 tracking-wide">Available for new projects — 2025</span>
+                    </div>
+                </div>
+
+                <h1 class="fade-up stagger-1 font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-400 leading-[0.95] tracking-tight text-surface-900 mb-8">
+                    We craft digital
+                    <span class="block mt-2">
+                        <em class="gradient-text-accent">experiences</em> that
+                    </span>
+                    <span class="block mt-2">inspire</span>
+                </h1>
+
+                <p class="fade-up stagger-2 text-lg md:text-xl text-surface-500 max-w-2xl mx-auto mb-12 leading-relaxed font-light">
+                    A boutique studio specializing in brand strategy, product design, and development for ambitious companies ready to lead their category.
+                </p>
+
+                <div class="fade-up stagger-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contact" class="btn-primary px-8 py-4 rounded-full text-sm font-medium flex items-center gap-2.5 group">
+                        Start a Project
+                        <span class="iconify text-base group-hover:translate-x-1 transition-transform duration-300" data-icon="lucide:arrow-right"></span>
+                    </a>
+                    <a href="#portfolio" class="btn-secondary px-8 py-4 rounded-full text-sm font-medium flex items-center gap-2.5">
+                        View Our Work
+                        <span class="iconify text-base" data-icon="lucide:play-circle"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating UI Elements -->
+            <div class="hero-float-elements absolute inset-0 pointer-events-none">
+                <!-- Floating Card 1 -->
+                <div class="float-1 absolute top-[18%] left-[5%] w-56">
+                    <div class="glass-strong rounded-2xl p-4 shadow-lg shadow-black/[0.03]">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-8 h-8 rounded-lg bg-accent-100 flex items-center justify-center">
+                                <span class="iconify text-accent-700 text-sm" data-icon="lucide:trending-up"></span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-surface-400 font-medium uppercase tracking-wider">Growth</p>
+                                <p class="text-sm font-semibold text-surface-900">+284%</p>
+                            </div>
+                        </div>
+                        <div class="flex items-end gap-1 h-10">
+                            <div class="w-full h-[30%] bg-accent-100 rounded-sm"></div>
+                            <div class="w-full h-[50%] bg-accent-200 rounded-sm"></div>
+                            <div class="w-full h-[40%] bg-accent-100 rounded-sm"></div>
+                            <div class="w-full h-[70%] bg-accent-200 rounded-sm"></div>
+                            <div class="w-full h-[60%] bg-accent-300 rounded-sm"></div>
+                            <div class="w-full h-[90%] bg-accent-400 rounded-sm"></div>
+                            <div class="w-full h-[100%] bg-accent-500 rounded-sm"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Card 2 -->
+                <div class="float-2 absolute top-[22%] right-[4%] w-52">
+                    <div class="glass-strong rounded-2xl p-4 shadow-lg shadow-black/[0.03]">
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
+                                <span class="iconify text-green-600 text-xs" data-icon="lucide:check"></span>
+                            </div>
+                            <span class="text-xs font-medium text-surface-700">Project Delivered</span>
+                        </div>
+                        <div class="bg-surface-100 rounded-xl p-3">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-5 h-5 rounded bg-surface-300"></div>
+                                <div class="flex-1 h-2 bg-surface-200 rounded-full overflow-hidden">
+                                    <div class="w-full h-full bg-surface-900 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-5 h-5 rounded bg-accent-200"></div>
+                                <div class="flex-1 h-2 bg-surface-200 rounded-full overflow-hidden">
+                                    <div class="w-3/4 h-full bg-accent-500 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Card 3 -->
+                <div class="float-3 absolute bottom-[25%] left-[8%] w-48">
+                    <div class="glass-strong rounded-2xl p-4 shadow-lg shadow-black/[0.03]">
+                        <p class="text-[10px] text-surface-400 font-medium uppercase tracking-wider mb-2">Satisfaction</p>
+                        <div class="flex items-end gap-1">
+                            <span class="text-3xl font-light text-surface-900">98</span>
+                            <span class="text-lg text-surface-400 mb-1">%</span>
+                        </div>
+                        <div class="flex gap-0.5 mt-2">
+                            <span class="iconify text-amber-400 text-sm" data-icon="lucide:star"></span>
+                            <span class="iconify text-amber-400 text-sm" data-icon="lucide:star"></span>
+                            <span class="iconify text-amber-400 text-sm" data-icon="lucide:star"></span>
+                            <span class="iconify text-amber-400 text-sm" data-icon="lucide:star"></span>
+                            <span class="iconify text-amber-400 text-sm" data-icon="lucide:star"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Card 4 -->
+                <div class="float-4 absolute bottom-[20%] right-[7%] w-44">
+                    <div class="glass-strong rounded-2xl p-4 shadow-lg shadow-black/[0.03]">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] text-surface-400 font-medium uppercase tracking-wider">Team</span>
+                            <span class="iconify text-surface-300 text-sm" data-icon="lucide:users"></span>
+                        </div>
+                        <div class="flex -space-x-2">
+                            <img src="https://picsum.photos/seed/team1/40/40.jpg" class="w-7 h-7 rounded-full border-2 border-white object-cover" alt="">
+                            <img src="https://picsum.photos/seed/team2/40/40.jpg" class="w-7 h-7 rounded-full border-2 border-white object-cover" alt="">
+                            <img src="https://picsum.photos/seed/team3/40/40.jpg" class="w-7 h-7 rounded-full border-2 border-white object-cover" alt="">
+                            <div class="w-7 h-7 rounded-full border-2 border-white bg-surface-100 flex items-center justify-center">
+                                <span class="text-[9px] font-semibold text-surface-500">+12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 fade-up stagger-4">
+            <span class="text-[10px] font-medium text-surface-400 uppercase tracking-widest">Scroll</span>
+            <div class="w-5 h-8 rounded-full border border-surface-300 flex justify-center pt-1.5">
+                <div class="w-1 h-2 rounded-full bg-surface-400 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By / Marquee -->
+    <section class="py-16 border-y border-surface-100">
+        <p class="text-center text-xs font-medium text-surface-400 uppercase tracking-[0.2em] mb-10">Trusted by industry leaders</p>
+        <div class="overflow-hidden">
+            <div class="marquee-track">
+                <div class="flex items-center gap-16 px-8">
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Linear</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Notion</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Vercel</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Figma</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Stripe</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Framer</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Raycast</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Arc</span>
+                </div>
+                <div class="flex items-center gap-16 px-8">
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Linear</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Notion</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Vercel</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Figma</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Stripe</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Framer</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Raycast</span>
+                    <span class="text-2xl font-bold text-surface-200 whitespace-nowrap tracking-tight">Arc</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-28 lg:py-36">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-2xl mb-20">
+                <p class="fade-up section-label text-[11px] font-semibold text-accent-600 uppercase mb-4">What We Do</p>
+                <h2 class="fade-up stagger-1 font-serif text-4xl md:text-5xl lg:text-6xl text-surface-900 leading-[1.05] tracking-tight mb-6">
+                    Services designed for <em class="font-normal">measurable</em> impact
+                </h2>
+                <p class="fade-up stagger-2 text-lg text-surface-500 leading-relaxed font-light">
+                    We don't just deliver projects — we build partnerships that drive sustained growth and market leadership.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="fade-up stagger-1 service-card card-shine glass-strong rounded-3xl p-8 lg:p-10 group cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-surface-900 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rounded-xl transition-all duration-500">
+                        <span class="iconify text-white text-2xl" data-icon="lucide:palette"></span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-surface-900 mb-3 tracking-tight">Brand Identity</h3>
+                    <p class="text-surface-500 leading-relaxed text-[15px] mb-6">Strategic brand systems that communicate your value proposition with clarity and distinction.</p>
+                    <div class="flex items-center gap-2 text-sm font-medium text-surface-900 group-hover:gap-3 transition-all duration-300">
+                        Learn more <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="fade-up stagger-2 service-card card-shine glass-strong rounded-3xl p-8 lg:p-10 group cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-surface-900 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rounded-xl transition-all duration-500">
+                        <span class="iconify text-white text-2xl" data-icon="lucide:layout-dashboard"></span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-surface-900 mb-3 tracking-tight">Product Design</h3>
+                    <p class="text-surface-500 leading-relaxed text-[15px] mb-6">End-to-end product experiences from research and strategy through pixel-perfect UI and prototyping.</p>
+                    <div class="flex items-center gap-2 text-sm font-medium text-surface-900 group-hover:gap-3 transition-all duration-300">
+                        Learn more <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="fade-up stagger-3 service-card card-shine glass-strong rounded-3xl p-8 lg:p-10 group cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-surface-900 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rounded-xl transition-all duration-500">
+                        <span class="iconify text-white text-2xl" data-icon="lucide:code-2"></span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-surface-900 mb-3 tracking-tight">Development</h3>
+                    <p class="text-surface-500 leading-relaxed text-[15px] mb-6">High-performance web applications built with modern stacks, optimized for speed and scalability.</p>
+                    <div class="flex items-center gap-2 text-sm font-medium text-surface-900 group-hover:gap-3 transition-all duration-300">
+                        Learn more <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="fade-up stagger-4 service-card card-shine glass-strong rounded-3xl p-8 lg:p-10 group cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-surface-900 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rounded-xl transition-all duration-500">
+                        <span class="iconify text-white text-2xl" data-icon="lucide:megaphone"></span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-surface-900 mb-3 tracking-tight">Growth Marketing</h3>
+                    <p class="text-surface-500 leading-relaxed text-[15px] mb-6">Data-driven acquisition strategies that convert attention into revenue with predictable ROI.</p>
+                    <div class="flex items-center gap-2 text-sm font-medium text-surface-900 group-hover:gap-3 transition-all duration-300">
+                        Learn more <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="fade-up stagger-5 service-card card-shine glass-strong rounded-3xl p-8 lg:p-10 group cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-surface-900 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rounded-xl transition-all duration-500">
+                        <span class="iconify text-white text-2xl" data-icon="lucide:film"></span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-surface-900 mb-3 tracking-tight">Motion Design</h3>
+                    <p class="text-surface-500 leading-relaxed text-[15px] mb-6">Cinematic animations and micro-interactions that bring interfaces to life with purpose and delight.</p>
+                    <div class="flex items-center gap-2 text-sm font-medium text-surface-900 group-hover:gap-3 transition-all duration-300">
+                        Learn more <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="fade-up stagger-6 service-card card-shine glass-strong rounded-3xl p-8 lg:p-10 group cursor-pointer">
+                    <div class="w-14 h-14 rounded-2xl bg-surface-900 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rounded-xl transition-all duration-500">
+                        <span class="iconify text-white text-2xl" data-icon="lucide:shield-check"></span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-surface-900 mb-3 tracking-tight">Consulting</h3>
+                    <p class="text-surface-500 leading-relaxed text-[15px] mb-6">Strategic advisory for product-market fit, team optimization, and digital transformation initiatives.</p>
+                    <div class="flex items-center gap-2 text-sm font-medium text-surface-900 group-hover:gap-3 transition-all duration-300">
+                        Learn more <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-28 lg:py-36 bg-surface-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div>
+                    <p class="fade-up section-label text-[11px] font-semibold text-accent-600 uppercase mb-4">About Us</p>
+                    <h2 class="fade-up stagger-1 font-serif text-4xl md:text-5xl text-surface-900 leading-[1.05] tracking-tight mb-8">
+                        A studio built on <em class="font-normal">obsession</em> with craft
+                    </h2>
+                    <div class="space-y-5">
+                        <p class="fade-up stagger-2 text-surface-500 leading-relaxed font-light">
+                            Founded in 2019, Aetheris began as a two-person team with a singular belief: great design isn't a luxury — it's the foundation of competitive advantage.
+                        </p>
+                        <p class="fade-up stagger-3 text-surface-500 leading-relaxed font-light">
+                            Today, we're a collective of 15 designers, engineers, and strategists who've helped over 80 companies — from seed-stage startups to Fortune 500 enterprises — build products that people genuinely love to use.
+                        </p>
+                    </div>
+                    <div class="fade-up stagger-4 grid grid-cols-3 gap-8 mt-12 pt-12 border-t border-surface-200">
+                        <div>
+                            <p class="text-3xl lg:text-4xl font-light text-surface-900 tracking-tight">80+</p>
+                            <p class="text-sm text-surface-400 mt-1">Projects Delivered</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl lg:text-4xl font-light text-surface-900 tracking-tight">15</p>
+                            <p class="text-sm text-surface-400 mt-1">Team Members</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl lg:text-4xl font-light text-surface-900 tracking-tight">6yr</p>
+                            <p class="text-sm text-surface-400 mt-1">Of Excellence</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="scale-in relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-black/[0.06]">
+                        <img src="https://picsum.photos/seed/aetheris-team/800/900.jpg" alt="Our team" class="w-full h-[500px] lg:h-[600px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-900/20 to-transparent"></div>
+                    </div>
+                    <!-- Floating badge -->
+                    <div class="absolute -bottom-6 -left-6 glass-strong rounded-2xl p-5 shadow-xl shadow-black/[0.05] float-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+                                <span class="iconify text-amber-600 text-lg" data-icon="lucide:award"></span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-surface-900">Awwwards SOTD</p>
+                                <p class="text-xs text-surface-400">12× Winner</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-28 lg:py-36">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-20 gap-6">
+                <div class="max-w-2xl">
+                    <p class="fade-up section-label text-[11px] font-semibold text-accent-600 uppercase mb-4">Selected Work</p>
+                    <h2 class="fade-up stagger-1 font-serif text-4xl md:text-5xl lg:text-6xl text-surface-900 leading-[1.05] tracking-tight">
+                        Projects that speak <em class="font-normal">volumes</em>
+                    </h2>
+                </div>
+                <a href="#" class="fade-up stagger-2 flex items-center gap-2 text-sm font-medium text-surface-900 hover:gap-3 transition-all duration-300">
+                    View All Projects <span class="iconify" data-icon="lucide:arrow-right"></span>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="fade-up stagger-1 portfolio-item rounded-3xl overflow-hidden bg-surface-50 cursor-pointer group">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://picsum.photos/seed/project-fintech/800/600.jpg" alt="Fintech Dashboard" class="portfolio-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="portfolio-overlay absolute inset-0 bg-surface-900/40 flex items-center justify-center opacity-0 transition-opacity duration-500">
+                            <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
+                                <span class="iconify text-surface-900 text-xl" data-icon="lucide:arrow-up-right"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-[11px] font-medium text-surface-400 uppercase tracking-wider px-3 py-1 bg-surface-100 rounded-full">Fintech</span>
+                            <span class="text-[11px] font-medium text-surface-400 uppercase tracking-wider px-3 py-1 bg-surface-100 rounded-full">2024</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-surface-900 tracking-tight mb-2">Apex Banking</h3>
+                        <p class="text-surface-500 text-[15px] leading-relaxed">A complete redesign of a neobank's dashboard, resulting in 47% increase in user engagement.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="fade-up stagger-2 portfolio-item rounded-3xl overflow-hidden bg-surface-50 cursor-pointer group md:mt-16">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://picsum.photos/seed/project-saas/800/600.jpg" alt="SaaS Platform" class="portfolio-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="portfolio-overlay absolute inset-0 bg-surface-900/40 flex items-center justify-center opacity-0 transition-opacity duration-500">
+                            <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
+                                <span class="iconify text-surface-900 text-xl" data-icon="lucide:arrow-up-right"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-[11px] font-medium text-surface-400 uppercase tracking-wider px-3 py-1 bg-surface-100 rounded-full">SaaS</span>
+                            <span class="text-[11px] font-medium text-surface-400 uppercase tracking-wider px-3 py-1 bg-surface-100 rounded-full">2024</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-surface-900 tracking-tight mb-2">Lumina Platform</h3>
+                        <p class="text-surface-500 text-[15px] leading-relaxed">End-to-end design and development of an analytics SaaS that secured $12M Series A.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="fade-up stagger-3 portfolio-item rounded-3xl overflow-hidden bg-surface-50 cursor-pointer group">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://picsum.photos/seed/project-ecommerce/800/600.jpg" alt="E-commerce" class="portfolio-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="portfolio-overlay absolute inset-0 bg-surface-900/40 flex items-center justify-center opacity-0 transition-opacity duration-500">
+                            <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
+                                <span class="iconify text-surface-900 text-xl" data-icon="lucide:arrow-up-right"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-[11px] font-medium text-surface-400 uppercase tracking-wider px-3 py-1 bg-surface-100 rounded-full">E-commerce</span>
+                            <span class="text-[11px] font-medium text-surface-400 uppercase tracking-wider px-3 py-1 bg-surface-100 rounded-full">2023</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-surface-900 tracking-tight mb-2">Maison Luxe</h3>
+                        <p class="text-surface-500 text-[15px] leading-relaxed">A luxury e-commerce experience that increased conversion rate by 62% in the first quarter.</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="fade-up stagger-4 portfolio-item rounded-3xl overflow-hidden bg-surface-50 cursor-pointer group md:mt-16">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://picsum.photos/seed/project-health/800/600.jpg" alt="Health App" class="portfolio-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="portfolio-overlay absolute inset-0 bg-surface-900/40 flex items-center justify-center opacity-0 transition-opacity duration-500">
+                            <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
+                                <span class="iconify text-surface-900 text-xl" data-icon="lucide:arrow-up-right"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-[11px] font-medium text-surface-400 uppercase tracking-wider px-3 py-1 bg-surface-100 rounded-full">Health</span>
+                            <span class="text-[11px] font-medium text-surface-400 uppercase tracking-wider px-3 py-1 bg-surface-100 rounded-full">2023</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-surface-900 tracking-tight mb-2">Vitality Health</h3>
+                        <p class="text-surface-500 text-[15px] leading-relaxed">A wellness platform serving 2M+ users with personalized health insights and tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-28 lg:py-36 bg-surface-950 relative overflow-hidden">
+        <!-- Background pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-accent-700/10 blur-[120px] rounded-full"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <p class="fade-up section-label text-[11px] font-semibold text-accent-400 uppercase mb-4">Our Process</p>
+                <h2 class="fade-up stagger-1 font-serif text-4xl md:text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight mb-6">
+                    From vision to <em class="font-normal text-accent-300">reality</em>
+                </h2>
+                <p class="fade-up stagger-2 text-lg text-surface-400 leading-relaxed font-light">
+                    A refined, battle-tested process that eliminates uncertainty and delivers exceptional results, every time.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="fade-up stagger-1 group">
+                    <div class="relative mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-accent-700/20 group-hover:border-accent-500/30 transition-all duration-500">
+                            <span class="iconify text-accent-400 text-2xl group-hover:scale-110 transition-transform duration-300" data-icon="lucide:search"></span>
+                        </div>
+                        <span class="absolute -top-3 -left-3 text-xs font-bold text-accent-400/60">01</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Discover</h3>
+                    <p class="text-surface-400 leading-relaxed text-[15px]">Deep-dive research into your market, users, and competitive landscape to uncover strategic opportunities.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="fade-up stagger-2 group">
+                    <div class="relative mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-accent-700/20 group-hover:border-accent-500/30 transition-all duration-500">
+                            <span class="iconify text-accent-400 text-2xl group-hover:scale-110 transition-transform duration-300" data-icon="lucide:pen-tool"></span>
+                        </div>
+                        <span class="absolute -top-3 -left-3 text-xs font-bold text-accent-400/60">02</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Design</h3>
+                    <p class="text-surface-400 leading-relaxed text-[15px]">Iterative design sprints that transform insights into elegant, user-centered interface solutions.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="fade-up stagger-3 group">
+                    <div class="relative mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-accent-700/20 group-hover:border-accent-500/30 transition-all duration-500">
+                            <span class="iconify text-accent-400 text-2xl group-hover:scale-110 transition-transform duration-300" data-icon="lucide:code-2"></span>
+                        </div>
+                        <span class="absolute -top-3 -left-3 text-xs font-bold text-accent-400/60">03</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Develop</h3>
+                    <p class="text-surface-400 leading-relaxed text-[15px]">Clean, performant code that brings designs to life with surgical precision and engineering excellence.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="fade-up stagger-4 group">
+                    <div class="relative mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-accent-700/20 group-hover:border-accent-500/30 transition-all duration-500">
+                            <span class="iconify text-accent-400 text-2xl group-hover:scale-110 transition-transform duration-300" data-icon="lucide:rocket"></span>
+                        </div>
+                        <span class="absolute -top-3 -left-3 text-xs font-bold text-accent-400/60">04</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3 tracking-tight">Launch</h3>
+                    <p class="text-surface-400 leading-relaxed text-[15px]">Strategic launch with performance monitoring, optimization, and ongoing support for sustained growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-28 lg:py-36">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <p class="fade-up section-label text-[11px] font-semibold text-accent-600 uppercase mb-4">Testimonials</p>
+                <h2 class="fade-up stagger-1 font-serif text-4xl md:text-5xl lg:text-6xl text-surface-900 leading-[1.05] tracking-tight">
+                    Words from those we've <em class="font-normal">partnered</em> with
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="fade-up stagger-1 testimonial-card glass-strong rounded-3xl p-8">
+                    <div class="flex gap-1 mb-6">
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="text-surface-600 leading-relaxed mb-8 text-[15px]">"Aetheris didn't just redesign our product — they reimagined our entire go-to-market strategy. The results exceeded every benchmark we set."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/person1/80/80.jpg" class="w-11 h-11 rounded-full object-cover" alt="">
+                        <div>
+                            <p class="text-sm font-semibold text-surface-900">Sarah Chen</p>
+                            <p class="text-xs text-surface-400">CEO, Lumina Analytics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="fade-up stagger-2 testimonial-card glass-strong rounded-3xl p-8 md:mt-8">
+                    <div class="flex gap-1 mb-6">
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="text-surface-600 leading-relaxed mb-8 text-[15px]">"The level of craft and attention to detail is unlike anything I've experienced. They treat every pixel as if it matters — because it does."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/person2/80/80.jpg" class="w-11 h-11 rounded-full object-cover" alt="">
+                        <div>
+                            <p class="text-sm font-semibold text-surface-900">Marcus Rivera</p>
+                            <p class="text-xs text-surface-400">VP Design, Apex Banking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="fade-up stagger-3 testimonial-card glass-strong rounded-3xl p-8">
+                    <div class="flex gap-1 mb-6">
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                        <span class="iconify text-amber-400 text-base" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="text-surface-600 leading-relaxed mb-8 text-[15px]">"Working with Aetheris felt like adding a world-class design team overnight. Our conversion rate jumped 62% within the first month of launch."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/person3/80/80.jpg" class="w-11 h-11 rounded-full object-cover" alt="">
+                        <div>
+                            <p class="text-sm font-semibold text-surface-900">Elena Dubois</p>
+                            <p class="text-xs text-surface-400">Founder, Maison Luxe</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-28 lg:py-36 bg-surface-50">
+        <div class="max-w-3xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <p class="fade-up section-label text-[11px] font-semibold text-accent-600 uppercase mb-4">FAQ</p>
+                <h2 class="fade-up stagger-1 font-serif text-4xl md:text-5xl text-surface-900 leading-[1.05] tracking-tight">
+                    Common questions, <em class="font-normal">clear</em> answers
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="fade-up stagger-1 faq-item glass-strong rounded-2xl overflow-hidden cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between p-6 lg:p-8">
+                        <h3 class="text-base font-medium text-surface-900 pr-8">What is your typical project timeline?</h3>
+                        <span class="iconify faq-icon text-surface-400 text-xl flex-shrink-0" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer px-6 lg:px-8">
+                        <p class="text-surface-500 leading-relaxed pb-6 lg:pb-8 text-[15px]">Most projects span 8–16 weeks depending on scope and complexity. A brand identity typically takes 6–8 weeks, while full product design and development projects run 12–16 weeks. We provide detailed timelines during our discovery phase.</p>
+                    </div>
+                </div>
+
+                <div class="fade-up stagger-2 faq-item glass-strong rounded-2xl overflow-hidden cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between p-6 lg:p-8">
+                        <h3 class="text-base font-medium text-surface-900 pr-8">How much does a project typically cost?</h3>
+                        <span class="iconify faq-icon text-surface-400 text-xl flex-shrink-0" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer px-6 lg:px-8">
+                        <p class="text-surface-500 leading-relaxed pb-6 lg:pb-8 text-[15px]">Our projects typically range from $50K to $300K+, depending on scope. We offer both fixed-price and retainer models. Every engagement begins with a free consultation to understand your needs before we provide a detailed proposal.</p>
+                    </div>
+                </div>
+
+                <div class="fade-up stagger-3 faq-item glass-strong rounded-2xl overflow-hidden cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between p-6 lg:p-8">
+                        <h3 class="text-base font-medium text-surface-900 pr-8">Do you work with early-stage startups?</h3>
+                        <span class="iconify faq-icon text-surface-400 text-xl flex-shrink-0" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer px-6 lg:px-8">
+                        <p class="text-surface-500 leading-relaxed pb-6 lg:pb-8 text-[15px]">Absolutely. We have dedicated programs for funded startups, including flexible payment structures and phased approaches. We've helped 30+ startups go from concept to launch, several of which have gone on to raise significant follow-on rounds.</p>
+                    </div>
+                </div>
+
+                <div class="fade-up stagger-4 faq-item glass-strong rounded-2xl overflow-hidden cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between p-6 lg:p-8">
+                        <h3 class="text-base font-medium text-surface-900 pr-8">What does your collaboration process look like?</h3>
+                        <span class="iconify faq-icon text-surface-400 text-xl flex-shrink-0" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer px-6 lg:px-8">
+                        <p class="text-surface-500 leading-relaxed pb-6 lg:pb-8 text-[15px]">We integrate seamlessly with your team using tools like Figma, Linear, and Slack. You'll have a dedicated project lead, weekly syncs, and access to a real-time dashboard tracking progress. We believe in radical transparency throughout the process.</p>
+                    </div>
+                </div>
+
+                <div class="fade-up stagger-5 faq-item glass-strong rounded-2xl overflow-hidden cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between p-6 lg:p-8">
+                        <h3 class="text-base font-medium text-surface-900 pr-8">Do you provide ongoing support after launch?</h3>
+                        <span class="iconify faq-icon text-surface-400 text-xl flex-shrink-0" data-icon="lucide:plus"></span>
+                    </div>
+                    <div class="faq-answer px-6 lg:px-8">
+                        <p class="text-surface-500 leading-relaxed pb-6 lg:pb-8 text-[15px]">Yes. Every project includes a 30-day post-launch support period. We also offer ongoing retainer packages for continuous design, development, and optimization — because great products are never truly "done."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-28 lg:py-36 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-accent-100/40 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent-50/60 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/3"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
+                <div>
+                    <p class="fade-up section-label text-[11px] font-semibold text-accent-600 uppercase mb-4">Get in Touch</p>
+                    <h2 class="fade-up stagger-1 font-serif text-4xl md:text-5xl lg:text-6xl text-surface-900 leading-[1.05] tracking-tight mb-8">
+                        Let's build something <em class="font-normal">extraordinary</em>
+                    </h2>
+                    <p class="fade-up stagger-2 text-lg text-surface-500 leading-relaxed font-light mb-12">
+                        Ready to elevate your digital presence? Tell us about your project and we'll get back to you within 24 hours.
+                    </p>
+
+                    <div class="fade-up stagger-3 space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-surface-600 text-lg" data-icon="lucide:mail"></span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-surface-400 font-medium uppercase tracking-wider mb-0.5">Email</p>
+                                <p class="text-sm font-medium text-surface-900">hello@aetheris.studio</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-surface-600 text-lg" data-icon="lucide:map-pin"></span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-surface-400 font-medium uppercase tracking-wider mb-0.5">Location</p>
+                                <p class="text-sm font-medium text-surface-900">San Francisco & London</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center flex-shrink-0">
+                                <span class="iconify text-surface-600 text-lg" data-icon="lucide:clock"></span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-surface-400 font-medium uppercase tracking-wider mb-0.5">Response Time</p>
+                                <p class="text-sm font-medium text-surface-900">Within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-up stagger-2">
+                    <form id="contactForm" class="glass-strong rounded-3xl p-8 lg:p-10 shadow-xl shadow-black/[0.03]">
+                        <div class="space-y-6">
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-medium text-surface-600 uppercase tracking-wider mb-2">First Name</label>
+                                    <input type="text" class="input-field w-full px-4 py-3.5 rounded-xl bg-white text-sm text-surface-900 placeholder:text-surface-300" placeholder="John" required>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-surface-600 uppercase tracking-wider mb-2">Last Name</label>
+                                    <input type="text" class="input-field w-full px-4 py-3.5 rounded-xl bg-white text-sm text-surface-900 placeholder:text-surface-300" placeholder="Doe" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-surface-600 uppercase tracking-wider mb-2">Email</label>
+                                <input type="email" class="input-field w-full px-4 py-3.5 rounded-xl bg-white text-sm text-surface-900 placeholder:text-surface-300" placeholder="john@company.com" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-surface-600 uppercase tracking-wider mb-2">Project Budget</label>
+                                <select class="input-field w-full px-4 py-3.5 rounded-xl bg-white text-sm text-surface-900 appearance-none cursor-pointer" required>
+                                    <option value="" disabled selected class="text-surface-300">Select a range</option>
+                                    <option>$25K – $50K</option>
+                                    <option>$50K – $100K</option>
+                                    <option>$100K – $200K</option>
+                                    <option>$200K+</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-surface-600 uppercase tracking-wider mb-2">Tell us about your project</label>
+                                <textarea rows="4" class="input-field w-full px-4 py-3.5 rounded-xl bg-white text-sm text-surface-900 placeholder:text-surface-300 resize-none" placeholder="Describe your project, goals, and timeline..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-full py-4 rounded-xl text-sm font-medium flex items-center justify-center gap-2.5 group">
+                                Send Message
+                                <span class="iconify text-base group-hover:translate-x-1 transition-transform duration-300" data-icon="lucide:send"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-950 pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+                <div class="lg:col-span-1">
+                    <a href="#" class="flex items-center gap-2.5 mb-6">
+                        <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                            <span class="iconify text-surface-900 text-sm" data-icon="lucide:hexagon"></span>
+                        </div>
+                        <span class="text-lg font-semibold tracking-tight text-white">Aetheris</span>
+                    </a>
+                    <p class="text-surface-400 text-sm leading-relaxed mb-6">Crafting digital experiences that inspire and drive measurable business outcomes.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+                            <span class="iconify text-surface-400 text-sm" data-icon="lucide:twitter"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+                            <span class="iconify text-surface-400 text-sm" data-icon="lucide:linkedin"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+                            <span class="iconify text-surface-400 text-sm" data-icon="lucide:dribbble"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+                            <span class="iconify text-surface-400 text-sm" data-icon="lucide:instagram"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Brand Identity</a></li>
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Product Design</a></li>
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Development</a></li>
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Growth Marketing</a></li>
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Motion Design</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">About</a></li>
+                        <li><a href="#portfolio" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Portfolio</a></li>
+                        <li><a href="#process" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Process</a></li>
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Careers</a></li>
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-6">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Privacy Policy</a></li>
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Terms of Service</a></li>
+                        <li><a href="#" class="text-sm text-surface-400 hover:text-white transition-colors duration-200">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider-gradient mb-8"></div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-surface-500">© 2025 Aetheris Studio. All rights reserved.</p>
+                <p class="text-xs text-surface-600">Designed with obsessive attention to detail.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-8 right-8 z-50 glass-strong rounded-2xl p-5 shadow-2xl shadow-black/10 flex items-center gap-3 max-w-sm">
+        <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0">
+            <span class="iconify text-green-600 text-lg" data-icon="lucide:check-circle-2"></span>
+        </div>
+        <div>
+            <p class="text-sm font-semibold text-surface-900">Message Sent!</p>
+            <p class="text-xs text-surface-500">We'll get back to you within 24 hours.</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== Navbar Scroll Effect =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+
+            if (scrollY > 50) {
+                navbar.classList.add('glass-strong');
+                navbar.style.borderBottom = '1px solid rgba(0,0,0,0.04)';
+            } else {
+                navbar.classList.remove('glass-strong');
+                navbar.style.borderBottom = 'none';
+            }
+
+            lastScroll = scrollY;
+        });
+
+        // ===== Mobile Menu =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.style.opacity = '1';
+                mobileMenu.style.pointerEvents = 'auto';
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        function closeMobileMenu() {
+            menuOpen = false;
+            mobileMenu.style.opacity = '0';
+            mobileMenu.style.pointerEvents = 'none';
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // ===== Scroll Animations (Intersection Observer) =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up, .fade-in, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== FAQ Toggle =====
+        function toggleFaq(item) {
+            const answer = item.querySelector('.faq-answer');
+            const isActive = item.classList.contains('active');
+
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+                faq.querySelector('.faq-answer').classList.remove('open');
+            });
+
+            // Open clicked (if it wasn't already open)
+            if (!isActive) {
+                item.classList.add('active');
+                answer.classList.add('open');
+            }
+        }
+
+        // ===== Contact Form =====
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+
+            // Reset form
+            this.reset();
+
+            // Hide toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        });
+
+        // ===== Smooth Scroll for Anchor Links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== Magnetic effect on buttons (subtle) =====
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translateY(-2px) translate(${x * 0.08}px, ${y * 0.08}px)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        // ===== Active nav link highlighting =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 120;
+                if (window.scrollY >= top) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = '#171717';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
